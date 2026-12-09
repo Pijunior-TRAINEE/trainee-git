@@ -129,7 +129,7 @@ Padronizar as comunicações no histórico é a base do trabalho em equipa, exig
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/semana-01/modulo-02/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(s01-m02): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/versionamento/modulo-02/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(git-m02): entrega <seu-nome>`.
 
 **Nome do arquivo:** `docs/nota-historico-<seu-nome>.md`
 

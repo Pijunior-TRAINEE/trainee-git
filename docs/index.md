@@ -24,4 +24,4 @@ Todo módulo tem o mesmo formato, desenhado para você aprender a aprender e nã
 
 ## Por onde começar
 
-* **Semana 1:** Versionamento de Código (Módulos 1 a 6)
+- [Versionamento de Código (Git)](versionamento/index.md)
