@@ -192,7 +192,7 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/semana-01/modulo-06/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(s01-m06): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/versionamento/modulo-06/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(git-m06): entrega <seu-nome>`.
 
 **Nome do arquivo:** `docs/nota-desafio-final-<seu-nome>.md`
 

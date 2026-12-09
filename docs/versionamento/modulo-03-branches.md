@@ -131,7 +131,7 @@ Aqui está a Seção 5 para o **Módulo 4** formatada exatamente com o template 
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/semana-01/modulo-03/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(s01-m03): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/versionamento/modulo-03/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(git-m03): entrega <seu-nome>`.
 
 **Nome do arquivo:** `docs/nota-branches-<seu-nome>.md`
 

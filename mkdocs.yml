@@ -1,5 +1,7 @@
 site_name: Trainee Git - Pi Júnior
 site_description: Trainee de Versionamento de Código (Git) da diretoria de Projetos da Pi Júnior UFMG
+repo_name: trainee-git
+repo_url: https://github.com/Pijunior-TRAINEE/trainee-git.git
 docs_dir: docs
 theme:
   name: material
@@ -21,14 +23,14 @@ markdown_extensions:
       custom_checkbox: true
 nav:
   - Início: index.md
-  - Semana 1 - Versionamento de Código (Git):
-      - Visão Geral: semana-01/index.md
-      - "Fundamentos, Inicialização e Segurança": semana-01/modulo-01-fundamentos.md
-      - "O Ciclo de Vida dos Arquivos e Commits": semana-01/modulo-02-commits-e-historico.md
-      - "Branches e Ambientes Paralelos": semana-01/modulo-03-branches.md
-      - "Mesclagem (Merge) e Histórico": semana-01/modulo-04-merges.md
-      - "Resolução de Conflitos na Prática": semana-01/modulo-05-resolucao-de-conflitos.md
-      - "Desafio Final: O Ciclo Completo": semana-01/modulo-06-exercicio-final.md
+  - Versionamento de Código (Git):
+      - Visão geral: versionamento/index.md
+      - "Fundamentos, Inicialização e Segurança": versionamento/modulo-01-fundamentos.md
+      - "O Ciclo de Vida dos Arquivos e Commits": versionamento/modulo-02-commits-e-historico.md
+      - "Branches e Ambientes Paralelos": versionamento/modulo-03-branches.md
+      - "Mesclagem (Merge) e Histórico": versionamento/modulo-04-merges.md
+      - "Resolução de Conflitos na Prática": versionamento/modulo-05-resolucao-de-conflitos.md
+      - "Desafio Final: O Ciclo Completo": versionamento/modulo-06-exercicio-final.md
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

@@ -1,19 +1,12 @@
 [project]
-name = "modulo-git"
+name = "trainee-git"
 version = "0.1.0"
-description = "Add your description here"
+description = "Material didático e repositório de entregas do Programa de Trainee — Projetos Pi Júnior UFMG"
 readme = "README.md"
-authors = [
-    { name = "Danilo Rocha", email = "alvarenga.danilorocha@gmail.com" }
-]
 requires-python = ">=3.14"
 dependencies = [
     "mkdocs-material>=9.8.1",
 ]
 
-[project.scripts]
-modulo-git = "modulo_git:main"
-
-[build-system]
-requires = ["uv_build>=0.12.21,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false

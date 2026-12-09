@@ -1,4 +1,4 @@
-# Semana 1: Versionamento de Código (Git)
+# Versionamento de Código (Git)
 
 Este material foi feito para te dar uma base sólida em Git de forma prática e sem enrolação. São 5 dias de leitura e execução de comandos (15 a 30 minutos cada) e, no final, um exercício prático simulando o ciclo de vida completo de um repositório real da Pi Júnior.
 

@@ -136,7 +136,7 @@ Conflitos de merge longos podem atrasar um projeto inteiro. A melhor política n
 1. O resultado do desafio (código, arquivos ou link), conforme os critérios de pronto.
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/semana-01/modulo-05/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(s01-m05): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/versionamento/modulo-05/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(git-m05): entrega <seu-nome>`.
 
 **Nome do arquivo:** `docs/nota-resolucao-conflitos-<seu-nome>.md`
 
