@@ -1,5 +1,4 @@
 ---
-
 titulo: "Módulo 1: Fundamentos, Inicialização e Segurança com .gitignore"
 trilha: "git"
 nivel: "iniciante"
@@ -8,7 +7,6 @@ pre_requisitos: "Nenhum"
 autor: "Pi Júnior"
 revisor: "Equipe Técnica"
 atualizado_em: "16/11/2026"
-
 ---
 
 # Módulo 1: Fundamentos, Inicialização e Segurança com .gitignore
@@ -18,7 +16,7 @@ atualizado_em: "16/11/2026"
 Ao final do módulo, o trainee será capaz de:
 
 * Configurar as suas credenciais globais no Git para garantir a autoria correta do trabalho.
-* Transformar uma pasta comum num repositório rastreado pelo Git.
+* Transformar uma pasta comum em um repositório rastreado pelo Git.
 * Criar e configurar regras no arquivo `.gitignore` para proteger senhas, chaves de API e bases de dados locais antes mesmo do primeiro commit.
 
 ---
@@ -54,13 +52,18 @@ Em projetos de web scraping e automação na Pi Júnior, lidamos constantemente 
 ### O essencial
 
 * **Identidade:** `git config --global user.name "Seu Nome"` e `git config --global user.email "seu@email.com"`.
-* **A faísca inicial:** `git init` (Transforma o diretório atual num repositório Git).
+* **A faísca inicial:** `git init` (Transforma o diretório atual em um repositório Git).
 * **A checagem:** `git status` (Verifica o estado atual do repositório).
 * **A proteção:** Criar um arquivo chamado exatamente `.gitignore` na raiz do projeto e listar o que deve ser ocultado.
 
 ### Preparação do ambiente
 
 Abra o terminal do seu computador (Git Bash no Windows, ou o terminal integrado do VS Code). Primeiro, verifique se o Git está instalado digitando `git --version`. Se aparecer a versão, ótimo! Em seguida, configure sua identidade com os comandos `git config` (nome e e-mail). Para confirmar que deu certo, digite `git config --list` e procure pelo seu nome e e-mail na lista que aparecer.
+
+### Material de apoio na Pi lib
+
+!!! info "Leia antes de começar"
+    [Git: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/tools/git/): seções 3.1 a 3.3 (instalação, configuração e `.gitignore`). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
 
 ### Referências curadas
 
@@ -95,7 +98,7 @@ Por fim, crie o arquivo de regras do Git de forma que ele fique completamente ce
 * Ao executar o comando `git status`, o arquivo `.gitignore` deve aparecer como "Untracked file" (vermelho), o que é correto.
 * Ao executar o comando `git status`, os arquivos `.env` e `dados_extraidos.csv` **não podem** aparecer de jeito nenhum.
 * A regra do `.csv` no `.gitignore` deve usar curinga (asterisco), garantindo que futuros arquivos `.csv` também sejam ignorados automaticamente.
-* Tempo sugerido: 20 minutos.
+* Tempo sugerido para o desafio: 20 minutos.
 
 ### Pistas
 
@@ -153,36 +156,42 @@ Escreva de 3 a 6 linhas na sua nota (seção 5) contendo:
 
 ### O que entregar
 
-1. O resultado do desafio (arquivos ou link), conforme os critérios de pronto.
+1. As **evidências** do desafio (veja abaixo).
 2. Uma **nota em Markdown** com o modelo abaixo.
 
-**Onde entregar:** no seu fork deste repositório, dentro da pasta exclusiva `entregas/<seu-nome>/versionamento/modulo-01/`, por meio de um **Pull Request** para a `main` com título no padrão `feat(git-m01): entrega <seu-nome>`.
+**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/git/modulo-01/`, por meio de um **Pull Request** para a `main`.
 
-**Nome do arquivo:** `docs/nota-fundamentos-<seu-nome>.md`
+- **Branch:** `feat/git-m01-<seu-nome>`
+- **Título do PR e dos commits:** `feat(git-m01): descrição curta`
+- **Nome da nota:** `docs/nota-m01.md`
 
-### Estrutura de arquivos sugerida
+### Evidências e estrutura de arquivos
 
-O seu entregável deve seguir a organização de diretórios do repositório/branch:
+!!! warning "O repositório do exercício fica fora do seu fork"
+    O desafio pede `git init` e vários commits. Faça tudo em uma pasta de treino **fora** do fork (ex.: `~/treino-git-m01/`). Se houver uma pasta `.git` dentro de `entregas/`, o PR quebra (vira um submódulo). Para entregar, copie para `entregaveis/` apenas as evidências em texto:
+
+    - `gitignore.txt`: cópia do seu `.gitignore` final
+    - `estado.txt`: saída de `git status` mostrando que os arquivos sensíveis não aparecem
 
 ```text
-.
-├── docs/                               # Documentação extra, diagramas, esquemas ou notas
-│   └── nota-fundamentos-<seu-nome>.md  # Nota em Markdown com a reflexão e respostas
-├── src/                                # Código-fonte (desafios com código)
-│   └── .gitkeep
-├── entregaveis/                        # Artefatos textuais, relatórios, PDFs ou exports
-│   └── .gitkeep
-├── .gitignore                          # Arquivo configurado com as regras do desafio
-└── README.md                           # Apresentação do projeto e como reproduzir
-
+entregas/<seu-nome>/git/modulo-01/
+├── docs/
+│   └── nota-m01.md
+├── entregaveis/
+│   └── (evidências listadas acima)
+└── README.md                  # Como reproduzir o exercício, passo a passo
 ```
 
-*Nota: Garanta que o `.env` e o arquivo `.csv` que você usou de teste localmente NÃO subam no commit final do Pull Request! A ausência deles é a prova de que o seu `.gitignore` funcionou.*
+Observações:
+
+- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
+- Este módulo não tem código: não crie `src/` nem `pyproject.toml`.
+- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
 
 ### Modelo da nota
 
-```markdown
-# Módulo 1 Fundamentos, Inicialização e Segurança com .gitignore: nota de [Seu Nome]
+````markdown
+# Módulo 1: Fundamentos, Inicialização e Segurança com .gitignore: nota de [Seu Nome]
 
 ## Contexto
 O que eu precisava resolver, em 2 ou 3 frases. (Ex: Precisava configurar o meu usuário no Git, iniciar um repositório local e proteger arquivos sensíveis criando regras de ignorar para que credenciais não subissem para o histórico).
@@ -205,5 +214,8 @@ Passos para outra pessoa conseguir repetir a inicialização da pasta, a criaç�
 
 ## Dúvidas que ficaram
 O que ainda não está claro para mim sobre as configurações iniciais ou sobre como o Git enxerga os arquivos do sistema operacional.
+````
 
-```
+### Como a nota é avaliada
+
+Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
