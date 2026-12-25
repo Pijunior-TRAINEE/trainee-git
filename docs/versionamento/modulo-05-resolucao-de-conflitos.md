@@ -102,7 +102,7 @@ Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-
 - `historico.txt`: saída de `git log --graph --oneline --all` depois de resolver;
 - `config-final.txt`: cópia do `config.py` resolvido, sem marcações.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "resolvi o conflito, mas esqueci o `git add` e o Git não deixou fazer o commit; percebi lendo o `git status`".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "resolvi o conflito, mas esqueci o `git add` e o Git não deixou fazer o commit; percebi lendo o `git status`".
 
 - [ ] O `config.py` tem só `TIMEOUT = 30` e continua sendo Python válido.
 - [ ] O `git log --graph --oneline` mostra as linhas se separando e se juntando em um commit de merge.

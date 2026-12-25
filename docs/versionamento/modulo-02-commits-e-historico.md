@@ -101,7 +101,7 @@ Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-
 - `historico.txt`: saída de `git log --oneline`, com os três commits;
 - `estado.txt`: saída de `git status` limpo.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "usei `git add .` por hábito, e todos os arquivos entraram juntos; vi os três em verde no `git status` e pesquisei como tirá-los antes do commit".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "usei `git add .` por hábito, e todos os arquivos entraram juntos; vi os três em verde no `git status` e pesquisei como tirá-los antes do commit".
 
 - [ ] O `git status` não mostra arquivos fora do controle do Git.
 - [ ] O `git log --oneline` mostra três commits, um por assunto, com verbos de ação.

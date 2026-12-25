@@ -17,7 +17,7 @@ Todo módulo tem o mesmo formato nas três trilhas da semana 1 (Git, GitHub e Ka
 
 ## Como entregar
 
-Cada módulo rende uma entrega que **você mesmo cria**, na sua pasta em `entregas/`, por Pull Request. O passo a passo, o modelo da nota e os critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Nunca edite os arquivos de `docs/`.
+Cada módulo rende uma entrega que **você mesmo cria**, na sua pasta em `entregas/`, por Pull Request. O passo a passo, o modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Nunca edite os arquivos de `docs/`.
 
 ## Escada de ajuda
 

@@ -89,7 +89,7 @@ Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-
 - `historico.txt`: saída de `git log --graph --oneline --all`;
 - `branches.txt`: saída de `git branch`.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "criei a branch antes do primeiro commit, e a `main` sumiu da lista; vi no `git branch`; recomecei com um commit na `main`".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "criei a branch antes do primeiro commit, e a `main` sumiu da lista; vi no `git branch`; recomecei com um commit na `main`".
 
 - [ ] Na `feature/alteracao-caracteristica`, o `git log` mostra o commit com a alteração.
 - [ ] De volta à `main`, o arquivo `.md` mostra "Código base" na hora.

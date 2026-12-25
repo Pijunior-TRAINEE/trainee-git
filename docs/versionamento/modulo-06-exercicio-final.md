@@ -92,7 +92,7 @@ A pasta `projeto-final-git` fica **fora** do seu fork. A entrega vai em `entrega
 !!! danger "Atenção"
     Nenhum `.csv` ou `.env` do desafio pode subir no PR. A ausência deles é a prova de que o seu `.gitignore` funciona.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o `.env` continuava aparecendo no `git status`; a regra estava escrita errada no `.gitignore`; corrigi antes do commit".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "o `.env` continuava aparecendo no `git status`; a regra estava escrita errada no `.gitignore`; corrigi antes do commit".
 
 - [ ] O arquivo secreto existe na pasta, mas o `git status` o ignora.
 - [ ] O `git log --graph --oneline` mostra as linhas se separando e se juntando, e o `git branch` lista só a `main`.

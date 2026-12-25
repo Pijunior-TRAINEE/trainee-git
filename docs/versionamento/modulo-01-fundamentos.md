@@ -102,7 +102,7 @@ Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-
 - `gitignore.txt`: cópia do seu `.gitignore` final;
 - `estado.txt`: saída de `git status`, sem os arquivos sensíveis.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "criei o `.gitignore.txt` sem querer e o Git continuava listando o `.env`; resolvi tirando a extensão".
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "criei o `.gitignore.txt` sem querer e o Git continuava listando o `.env`; resolvi tirando a extensão".
 
 - [ ] `git config --list` mostra o meu nome e o meu e-mail.
 - [ ] O `.env` e o `.csv` existem na pasta, mas o `git status` não os enxerga.

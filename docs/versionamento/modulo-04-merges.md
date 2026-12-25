@@ -95,7 +95,7 @@ A entrega vai em `entregas/<seu-nome>/git/modulo-04/`, com a nota em `docs/nota-
 - `historico.txt`: saída de `git log --graph --oneline --all` depois do merge;
 - `branches.txt`: saída de `git branch`, sem a branch apagada.
 
-Branch, título do PR, modelo da nota e critérios estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "rodei o merge sem voltar para a `main`, e nada aconteceu; o `git status` mostrou que eu ainda estava na branch". A pasta de treino continua **fora** do seu fork.
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "rodei o merge sem voltar para a `main`, e nada aconteceu; o `git status` mostrou que eu ainda estava na branch". A pasta de treino continua **fora** do seu fork.
 
 - [ ] Na `main`, o arquivo `.md` mostra "Característica alterada" em vez de "Código base".
 - [ ] A `feature/alteracao-caracteristica` não aparece mais no `git branch`.
