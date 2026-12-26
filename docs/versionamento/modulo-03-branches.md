@@ -1,194 +1,95 @@
 ---
-titulo: "Módulo 3: Trabalhando com Branches Locais"
+titulo: "Branches: trabalhar sem mexer na versão oficial"
 trilha: "git"
 nivel: "intermediário"
 tempo_estimado: "30 minutos"
-pre_requisitos: "Módulo 2"
+pre_requisitos: "[Módulo 2](modulo-02-commits-e-historico.md)"
 autor: "Pi Júnior"
 revisor: "Equipe Técnica"
-atualizado_em: "15/11/2026"
+atualizado_em: "25/12/2026"
 ---
 
-# Módulo 3: Trabalhando com Branches Locais
-    
-## Objetivos de aprendizagem
+# Branches: trabalhar sem mexer na versão oficial
 
-Ao final do módulo, o trainee será capaz de:
+Ao final, você explica por que não se trabalha direto na `main` e cria, troca e apaga branches. Vem depois de [Commits](modulo-02-commits-e-historico.md); o próximo é [Merge](modulo-04-merges.md).
 
-- Explicar por que não devemos trabalhar diretamente na ramificação oficial (`main`).
-- Criar e alternar entre ambientes paralelos usando *branches*.
+**Tempo:** cerca de 50 min, sem contar a nota e a entrega: 5 nesta página, 15 nas leituras indicadas e 30 no desafio.
 
----
+## 1. O mapa
 
-## 1. Mapa do conceito
+Uma **branch** é uma linha de trabalho separada. Você experimenta nela sem tocar na `main`, a linha oficial. Ao trocar de branch, os arquivos da pasta mudam de verdade para o estado daquela linha.
 
-### O que é
+```mermaid
+flowchart TB
+    A[tema azul] -- fica na main --> B[main<br/>continua azul]
+    A -- git switch -c --> C[feature/tema-verde<br/>muda para verde]
+```
 
-Uma *branch* (ramificação) é um clone independente do seu código em um dado instante. O Git permite criar um ambiente paralelo para experimentar novas ideias sem alterar a ramificação principal (`main`). Se abrir o arquivo em uma branch, ele terá um conteúdo; se pular para a outra, os arquivos reverterão perfeitamente para o outro estado.
+| Termo | O que é |
+|---|---|
+| Branch | Linha independente de desenvolvimento, como `feature/grafico-vendas`. |
+| `main` | A branch principal, que guarda o código estável. |
 
-### Por que importa na Pi Júnior
+!!! warning "Regra de ouro da Pi Júnior: nunca desenvolvemos na main"
+    A `main` é a versão que o cliente recebe. Se você está fazendo um gráfico novo e o cliente pede uma correção urgente, basta trocar de branch, corrigir e voltar. O que está pela metade não afeta a versão oficial.
 
-Regra de Ouro: **Nunca desenvolvemos na main**. A `main` é a versão que entregamos ao cliente. Se está a desenhar um gráfico novo para um dashboard e o cliente pede uma correção de emergência na versão atual, basta trocar de branch, corrigir o erro e voltar, garantindo que o seu código em desenvolvimento não afetou a versão de produção.
+## 2. Na prática
 
-### Como se conecta com o resto
+Criar uma branch, mudar um arquivo nela e voltar para a `main`:
 
-- **Vem antes:** Conhecimento de commits e histórico (Módulo 2).
-- **Vem depois:** Integração de Códigos e Conflitos (Módulos 4 e 5).
+![Terminal: git switch -c cria a branch, o arquivo fica verde nela e continua azul na main](../assets/git/git-06-branches.png)
 
-### Vocabulário-chave
+| Quero | Comando |
+|---|---|
+| Ver as branches (a atual tem um `*`) | `git branch` |
+| Criar uma branch e entrar nela | `git switch -c <nome>` |
+| Trocar de branch | `git switch <nome>` |
+| Apagar uma branch que não uso mais | `git branch -d <nome>` |
 
-| Termo | O que significa (em uma linha) |
-|-------|--------------------------------|
-| **Branch** | Linha independente de desenvolvimento (ex: `feature/grafico-vendas`). |
-| **main** | O nome padrão da ramificação oficial principal, que guarda o código estável. |
+**Teste:** rode `git branch` em um projeto com pelo menos um commit. Deve aparecer `* main`. Sem nenhum commit a lista vem vazia, porque ainda não há história de onde ramificar: faça o primeiro commit na `main` antes de criar outra branch.
 
----
+**Leia:** a seção 4.3 de [Git: Fundamentos, na Pi lib](https://pijunior-ufmg.github.io/pi-lib/tools/git/#43-operacoes-com-branches); e [O Básico de Ramificação e Mesclagem](https://git-scm.com/book/pt-br/v2/Ramificações-no-Git-O-Básico-de-Ramificação-e-Mesclagem), prestando atenção nos desenhos em que os commits se separam em duas linhas (15 min).
 
-## 2. Mínimo para começar
+### Pronto para o desafio?
 
-### O essencial
+- [ ] Consigo explicar com minhas palavras o que é uma branch.
+- [ ] O teste acima mostrou `* main`.
 
-- **Listar Branches:** `git branch` (A branch atual aparece marcada com um `*`).
-- **Criar nova Branch:** `git switch -c <nome-da-branch>` (Cria e muda automaticamente para o novo ramo).
-- **Trocar de Branch:** `git switch <nome-da-branch>` (Alterar de branches).
-- **Remover Branch:** `git branch -d <nome-da-branch>` (Apaga quando não for mais necessária).
+## 3. Desafio: a mudança que não aparece na main
 
-### Preparação do ambiente
+Pediram uma alteração no projeto, mas o arquivo da `main` precisa ficar intocado, porque será apresentado durante a semana.
 
-Execute `git branch` em um projeto que tenha pelo menos 1 commit. Você você verá a branch `main`. Se tentar criar sem commits, o Git não deixará porque não existe "história" da qual ramificar.
+1. Crie uma pasta, inicie o repositório e faça um commit na `main` com um arquivo `.md` que diga "Código base".
+2. A partir da `main`, crie a branch `feature/alteracao-caracteristica`.
+3. Nela, troque o texto por "Característica alterada" e faça o commit.
+4. Volte para a `main`, liste os commits e prove que a alteração sumiu do arquivo.
 
-### Material de apoio na Pi lib
+Guarde esta pasta: o próximo módulo continua a partir dela.
 
-!!! info "Leia antes de começar"
-    [Git: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/tools/git/): seção 4.3 (operações com branches). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
-
-### Referências curadas
-
-| Recurso | Tipo | Idioma | Tempo | O que aproveitar |
-|---------|------|--------|-------|------------------|
-| [Documentação Git: Ramificações](https://git-scm.com/book/pt-br/v2/Ramificações-no-Git-O-Básico-de-Ramificação-e-Mesclagem) | documentação | pt | 15 min | Visualizar mentalmente as "bolas" (commits) separando-se em duas linhas. |
-
-### Estou pronto para o desafio?
-
-- [ ] Consigo explicar com minhas palavras o que o mapa do conceito descreve.
-- [ ] Meu ambiente está funcionando (verificação acima).
-
----
-
-## 3. Desafio aberto
-
-### Contexto
-
-Pediram a você para alterar uma característica do projeto, mas o arquivo base da `main` precisa ficar intocado para apresentações durante esta semana.
-
-### Enunciado
-
-Crie um diretório, inicie o repositório e faça um commit de um arquivo `.md` escrito "Código base". Após isso, você foi encarregado de adicionar uma nova característica ao projeto base. Assim, você deve isolar o desenvolvimento em uma ramificação chamada `feature/alteracao-caracteristica`, editar o arquivo `.md` escrevendo "Característica alterada" e efetuar o commit neste novo espaço temporal (branch). Prove que a alteração desaparece quando volta para a `main`.
-
-### Requisitos e restrições
-
-- Deve criar um arquivo `.md` na `main` com o texto inicial e commitá-lo.
-- Criar a ramificação `feature/alteracao-caracteristica` a partir da `main`.
-- Modificar o texto do arquivo na branch de feature e registá-lo (commit).
-- Alterar novamente para a `main` e listar os commits.
-
-### Pistas
-
-Abra uma pista por vez, só quando estiver realmente travado.
+**Tempo sugerido:** 30 min. Abra uma pista por vez, só quando estiver realmente travado.
 
 ??? tip "Pista 1: por onde começar"
+    Faça o primeiro commit na `main` antes do `git switch -c`: a branch precisa de um ponto de partida.
 
-    Faça o primeiro commit na `main` para que o Git tenha uma âncora antes de aplicar o comando `git switch -c`.
-
-??? tip "Pista 2: uma ferramenta ou conceito útil"
-
-    Lembre-se que mudar de branch na linha de comandos altera os arquivos reais no seu disco rígido e no seu editor de código na hora.
-
-### Critérios de pronto
-
-O desafio está concluído quando:
-
-- [ ] Executar `git log` na `feature/alteracao-caracteristica` mostra o novo commit com a sua alteração.
-- [ ] Mudar para a `main` reverte instantaneamente o arquivo `.md` para "Código base" no seu tela.
-
----
+??? tip "Pista 2: um conceito útil"
+    Trocar de branch muda na hora os arquivos do seu disco e do seu editor. Deixe o arquivo aberto no VS Code e observe.
 
 ## 4. Pergunta de pesquisa
 
-### A pergunta
+Cedo ou tarde, esta mensagem aparece:
 
-Por que o Git às vezes não nos deixa mudar de branch (apresentando um erro de *overwrite*) e pede que façamos o *commit* antes de usar o `git switch`?
+![Terminal: o git switch é recusado porque o tema.txt tem alterações que seriam sobrescritas](../assets/git/git-13-troca-bloqueada.png)
 
-### Por que essa pergunta
+Por que o Git às vezes não deixa trocar de branch, com um erro de *overwrite*, e pede um commit antes do `git switch`? Essa trava aparece no dia a dia; entender que não dá para trocar de linha com alterações soltas evita o pânico. Responda em 3 a 6 linhas na nota, com as fontes e, se puder, como testou na prática.
 
-Esta é uma frustração diária. Entender que não podemos pular realidades com alterações "soltas" evita pânico quando a ferramenta bloqueia a navegação.
+## 5. Entrega
 
----
+Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-m03/`. A entrega vai em `entregas/<seu-nome>/git/modulo-03/`, com a nota em `docs/nota-m03.md` e, em `entregaveis/`:
 
-## 5. Entregável documentado
+- `historico.txt`: saída de `git log --graph --oneline --all`;
+- `branches.txt`: saída de `git branch`.
 
-### O que entregar
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "criei a branch antes do primeiro commit, e a `main` sumiu da lista; vi no `git branch`; recomecei com um commit na `main`".
 
-1. As **evidências** do desafio (veja abaixo).
-2. Uma **nota em Markdown** com o modelo abaixo.
-
-**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/git/modulo-03/`, por meio de um **Pull Request** para a `main`.
-
-- **Branch:** `feat/git-m03-<seu-nome>`
-- **Título do PR e dos commits:** `feat(git-m03): descrição curta`
-- **Nome da nota:** `docs/nota-m03.md`
-
-### Evidências e estrutura de arquivos
-
-!!! warning "O repositório do exercício fica fora do seu fork"
-    O desafio pede `git init` e vários commits. Faça tudo em uma pasta de treino **fora** do fork (ex.: `~/treino-git-m03/`). Se houver uma pasta `.git` dentro de `entregas/`, o PR quebra (vira um submódulo). Para entregar, copie para `entregaveis/` apenas as evidências em texto:
-
-    - `historico.txt`: saída de `git log --graph --oneline --all`
-    - `branches.txt`: saída de `git branch`
-
-```text
-entregas/<seu-nome>/git/modulo-03/
-├── docs/
-│   └── nota-m03.md
-├── entregaveis/
-│   └── (evidências listadas acima)
-└── README.md                  # Como reproduzir o exercício, passo a passo
-```
-
-Observações:
-
-- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
-- Este módulo não tem código: não crie `src/` nem `pyproject.toml`.
-- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
-
-### Modelo da nota
-
-````markdown
-# Módulo 3: Trabalhando com Branches Locais: nota de [Seu Nome]
-
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases. (Ex: Precisava isolar o desenvolvimento de uma nova característica criando uma branch, garantindo que o código na `main` ficasse intacto).
-
-## O que eu fiz
-As decisões principais, na ordem em que aconteceram.
-Inclua trechos de código ou comandos importantes em blocos com a linguagem indicada (ex: `git switch -c`).
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei, e como saí dele. (Ex: tentei criar a branch antes de fazer o commit inicial e o Git não permitiu).
-
-## Resposta à pergunta de pesquisa
-Minha resposta sobre o porquê de o Git às vezes bloquear a mudança de branch pedindo um commit (erro de *overwrite*), com minhas palavras.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passos e comandos exatos para outra pessoa conseguir repetir a criação da branch, alteração do arquivo e retorno para a `main`.
-
-## Dúvidas que ficaram
-O que ainda não está claro para mim sobre o uso de branches locais.
-````
-
-### Como a nota é avaliada
-
-Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
+- [ ] Na `feature/alteracao-caracteristica`, o `git log` mostra o commit com a alteração.
+- [ ] De volta à `main`, o arquivo `.md` mostra "Código base" na hora.

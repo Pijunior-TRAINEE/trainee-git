@@ -9,6 +9,7 @@ theme:
   features:
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - content.code.copy
 markdown_extensions:
   - admonition
@@ -18,19 +19,24 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist:
       custom_checkbox: true
 nav:
   - Início: index.md
   - Versionamento de Código (Git):
       - Visão geral: versionamento/index.md
-      - "Fundamentos, Inicialização e Segurança": versionamento/modulo-01-fundamentos.md
-      - "O Ciclo de Vida dos Arquivos e Commits": versionamento/modulo-02-commits-e-historico.md
-      - "Branches e Ambientes Paralelos": versionamento/modulo-03-branches.md
-      - "Mesclagem (Merge) e Histórico": versionamento/modulo-04-merges.md
-      - "Resolução de Conflitos na Prática": versionamento/modulo-05-resolucao-de-conflitos.md
-      - "Desafio Final: O Ciclo Completo": versionamento/modulo-06-exercicio-final.md
+      - "1. Fundamentos e .gitignore": versionamento/modulo-01-fundamentos.md
+      - "2. Arquivos e commits": versionamento/modulo-02-commits-e-historico.md
+      - "3. Branches": versionamento/modulo-03-branches.md
+      - "4. Merge": versionamento/modulo-04-merges.md
+      - "5. Resolução de conflitos": versionamento/modulo-05-resolucao-de-conflitos.md
+      - "6. Desafio final": versionamento/modulo-06-exercicio-final.md
+  - "Como entregar (Pi lib)": https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/
 
 copyright: >
   Equipe de Projetos — Pi Júnior UFMG

@@ -1,197 +1,107 @@
 ---
-titulo: "Módulo 2: O Ciclo de Vida dos Arquivos e Commits"
+titulo: "O ciclo de vida dos arquivos e commits"
 trilha: "git"
 nivel: "iniciante"
 tempo_estimado: "30 minutos"
-pre_requisitos: "Módulo 1"
+pre_requisitos: "[Módulo 1](modulo-01-fundamentos.md)"
 autor: "Pi Júnior"
 revisor: "Equipe Técnica"
-atualizado_em: "15/11/2026"
+atualizado_em: "25/12/2026"
 ---
 
-# Módulo 2: O Ciclo de Vida dos Arquivos e Commits
-## Objetivos de aprendizagem
+# O ciclo de vida dos arquivos e commits
 
-Ao final do módulo, o trainee será capaz de:
+Ao final, você escolhe o que entra em cada registro, escreve boas mensagens de commit e lê o histórico do projeto. Vem depois de [Fundamentos](modulo-01-fundamentos.md); o próximo é [Branches](modulo-03-branches.md).
 
-- Preparar alterações específicas para o registro na *staging area*.
-- Registrar histórico permanentemente escrevendo boas mensagens de commit.
-- Consultar o registro e ler a árvore de histórico e o seu hash.
+**Tempo:** cerca de 50 min, sem contar a nota e a entrega: 5 nesta página, 15 nas leituras indicadas e 30 no desafio.
 
----
+## 1. O mapa
 
-## 1. Mapa do conceito
+Salvar no Git tem duas etapas, como fazer uma mala: primeiro você escolhe o que vai dentro, depois fecha e coloca a etiqueta.
 
-### O que é
+```mermaid
+flowchart TB
+    A[Sua pasta<br/>arquivos que você editou] -- git add --> B[Staging area<br/>a mala aberta: o que vai entrar]
+    B -- git commit --> C[Histórico<br/>a mala fechada, com etiqueta e código]
+```
 
-Para gravar alterações no Git, passamos por duas etapas: primeiro, escolhemos o que vai ser salvo colocando os arquivos na Área de Preparação (*staging area*). É como fazer as malas. Depois, registramos efetivamente as alterações com um *Commit*, que é como fechar e enviar as malas com uma etiqueta de identificação.
+| Termo | O que é |
+|---|---|
+| Staging area | A sala de espera dos arquivos que vão entrar no próximo commit. |
+| Commit | Uma fotografia do projeto, com uma mensagem e um código. |
+| Hash | O código único que identifica cada commit no histórico. |
 
-### Por que importa na Pi Júnior
+!!! info "Na Pi Júnior"
+    Você pode editar cinco arquivos e registrar só dois. Registros curtos e separados não misturam o que está incompleto com o que já funciona, e são fáceis de entender e de desfazer se o cliente mudar de ideia.
 
-Isto evita misturar funcionalidades incompletas com partes que já funcionam. Você pode editar cinco arquivos mas enviar para o histórico apenas dois, criando registros curtos, isolados e que podem ser facilmente compreendidos e revertidos caso o cliente mude de ideia.
+## 2. Na prática
 
-### Como se conecta com o resto
+**Escolha o que entra.** O `git status` mostra as duas situações pela cor:
 
-- **Vem antes:** Criação do Repositório (Módulo 1).
-- **Vem depois:** Trabalhar com Ramificações (Módulo 3).
+![Terminal: depois do git add, o .gitignore aparece em verde e o app.py continua em vermelho](../assets/git/git-03-staging.png)
 
-### Vocabulário-chave
+**Registre e veja o histórico:**
 
-| Termo | O que significa (em uma linha) |
-|-------|--------------------------------|
-| **Staging Area** | Uma sala de espera de arquivos que vão entrar no próximo commit. |
-| **Commit** | Fotografia do projeto com mensagem explicativa e um identificador (hash). |
-| **Hash** | Código alfanumérico único que identifica cada commit no histórico. |
+![Terminal: dois commits com mensagem e o git log --oneline com o hash de cada um](../assets/git/git-05-commit-log.png)
 
----
+**Confira o que mudou** antes de preparar um arquivo já registrado:
 
-## 2. Mínimo para começar
+![Terminal: git diff mostra em vermelho, com sinal de menos, a linha que saiu e em verde, com sinal de mais, a que entrou](../assets/git/git-04-diff.png)
 
-### O essencial
+| Quero | Comando |
+|---|---|
+| Ver as linhas que mudei | `git diff` |
+| Preparar um arquivo | `git add <arquivo>` |
+| Registrar o que preparei | `git commit -m "mensagem"` |
+| Ver o histórico resumido | `git log --oneline` |
 
-- **Ver o que mudou (linhas):** `git diff` (Mostra visualmente com `+` e `-` o código alterado).
-- **Preparar:** `git add <nome-do-arquivo>` (Adiciona os arquivos na *staging area*).
-- **Registrar:** `git commit -m "Mensagem semântica"` (Registra permanentemente as alterações preparadas).
-- **Ler histórico:** `git log --oneline` (Mostra os commits já feitos de forma resumida).
+!!! tip "Como escrever a mensagem"
+    Use um verbo no presente que diga o que o commit faz: "Adiciona", "Remove", "Corrige". Nas entregas do trainee, a mensagem ganha um tipo na frente, como em `feat(git-m02): adiciona a nota`; o verbo vem logo depois.
 
-### Preparação do ambiente
+| Evite | Prefira | Por quê |
+|---|---|---|
+| "arrumei o bug" | `fix: corrige a leitura de datas vazias` | Diz qual erro foi corrigido |
+| "mudanças" | `feat: adiciona o filtro por cidade` | Diz o que o projeto passou a fazer |
+| "tudo pronto" | três commits, um por assunto | Dá para desfazer um sem perder os outros |
 
-Em um repositório já iniciado, crie um arquivo `teste.py` com o texto `print("Olá")`. Execute `git add teste.py` e logo a seguir `git status`. Você você verá que ele passou a verde (Staged / Changes to be committed).
+**Teste:** em um repositório já iniciado, crie `teste.py` com `print("Olá")`, rode `git add teste.py` e depois `git status`. O arquivo deve aparecer em verde, em *Changes to be committed*.
 
-### Material de apoio na Pi lib
+**Leia:** as seções 4.1 e 4.2 de [Git: Fundamentos, na Pi lib](https://pijunior-ufmg.github.io/pi-lib/tools/git/#41-ciclo-basico-de-trabalho) (ciclo básico e mensagens); e [How to Write a Git Commit Message](https://cbea.ms/git-commit/), para entender por que o verbo no presente é o padrão (15 min, em inglês).
 
-!!! info "Leia antes de começar"
-    [Git: Fundamentos](https://pijunior-ufmg.github.io/pi-lib/tools/git/): seções 4.1 e 4.2 (ciclo básico e boas mensagens de commit). O conteúdo de base fica na Pi lib; este módulo só traz o mínimo e o desafio.
+### Pronto para o desafio?
 
-### Referências curadas
-
-| Recurso | Tipo | Idioma | Tempo | O que aproveitar |
-|---------|------|--------|-------|------------------|
-| [Boas práticas: Mensagens de Commit](https://cbea.ms/git-commit/) | artigo | en | 15 min | Entender por que usar verbos no presente ("Adiciona", "Remove") é o padrão da indústria. |
-
-### Estou pronto para o desafio?
-
-- [ ] Consigo explicar com minhas palavras o que o mapa do conceito descreve.
-- [ ] Meu ambiente está funcionando (verificação acima).
+- [ ] Consigo explicar com minhas palavras a diferença entre preparar e registrar.
+- [ ] O teste acima funcionou.
 - [ ] Sei onde consultar a documentação oficial quando travar.
 
----
+## 3. Desafio: um histórico que dá para ler
 
-## 3. Desafio aberto
+Um colega misturou o arquivo base e o `.gitignore` em um commit gigante, sem descrição. Você vai fazer o contrário: um histórico com **exatamente três commits**, cada um resolvendo um único ponto, com mensagem que usa um verbo no presente.
 
-### Contexto
+1. Primeiro commit: apenas o `.gitignore`.
+2. Segundo commit: apenas o `README.md`, com o título do projeto.
+3. Terceiro commit: apenas o arquivo `scraper.py` inicial.
 
-Você precisa entregar um histórico de projeto legível para avaliação. Um colega seu misturou o desenvolvimento do arquivo base com a criação do `.gitignore` em um commit gigante sem descrição. 
-
-### Enunciado
-
-Crie um histórico sequencial limpo com exatos três (3) commits, onde cada commit resolve apenas um único aspeto estrutural do projeto e possui uma mensagem que começa com um verbo no presente (imperativo).
-
-### Requisitos e restrições
-
-- Commit 1: Apenas o `.gitignore`.
-- Commit 2: Apenas o arquivo README.md com título do projeto.
-- Commit 3: Apenas o arquivo `scraper.py` inicial.
-- O `git log --oneline` deve demonstrar claramente esta hierarquia.
-- Tempo sugerido para o desafio: 30 minutos.
-
-### Pistas
-
-Abra uma pista por vez, só quando estiver realmente travado.
+**Tempo sugerido:** 30 min. Abra uma pista por vez, só quando estiver realmente travado.
 
 ??? tip "Pista 1: por onde começar"
+    Crie os três arquivos de uma vez, mas seja seletivo no `git add`: prepare um, faça o commit, e só então passe ao próximo.
 
-    Crie os três arquivos de uma vez, mas seja seletivo no momento de usar o `git add`. Adicione um por um e faça o commit individualmente.
-
-??? tip "Pista 2: uma ferramenta ou conceito útil"
-
-    Não use `git add .` se tiver vários arquivos modificados, caso contrário eles ficarão agrupados em um único commit.
-
-### Critérios de pronto
-
-O desafio está concluído quando:
-
-- [ ] O projeto está sem arquivos não rastreados no `git status`.
-- [ ] O `git log` possui três mensagens com verbos de ação.
-
----
+??? tip "Pista 2: um ponto de atenção"
+    Não use `git add .` com vários arquivos alterados: eles iriam juntos para o mesmo commit.
 
 ## 4. Pergunta de pesquisa
 
-### A pergunta
+Como mensagens mal escritas ("arrumei o bug", "mudanças") prejudicam uma equipe da Pi Júnior em que várias pessoas mantêm o mesmo código por meses? A mensagem é a comunicação do time no histórico: ela precisa dizer o **porquê** da mudança, e não só o que mudou. Responda em 3 a 6 linhas na nota, com as fontes e, se puder, como testou na prática.
 
-Como as mensagens de commit mal redigidas (como "arrumei o bug" ou "mudanças") prejudicam a equipe em um cenário real da Pi Júnior onde múltiplos desenvolvedores mantêm o código por meses?
+## 5. Entrega
 
-### Por que essa pergunta
+Faça o desafio em uma pasta de treino **fora** do seu fork, como `~/treino-git-m02/`. A entrega vai em `entregas/<seu-nome>/git/modulo-02/`, com a nota em `docs/nota-m02.md` e, em `entregaveis/`:
 
-Padronizar as comunicações no histórico é a base do trabalho em equipe, exigindo justificação do "porquê" a alteração foi feita e não apenas "o que" foi feito.
+- `historico.txt`: saída de `git log --oneline`, com os três commits;
+- `estado.txt`: saída de `git status` limpo.
 
----
+Branch, título do PR, modelo da nota e como é o retorno estão em [como entregar](https://pijunior-ufmg.github.io/pi-lib/tools/como-entregar/). Um exemplo do que contar na nota: "usei `git add .` por hábito, e todos os arquivos entraram juntos; vi os três em verde no `git status` e pesquisei como tirá-los antes do commit".
 
-## 5. Entregável documentado
-
-### O que entregar
-
-1. As **evidências** do desafio (veja abaixo).
-2. Uma **nota em Markdown** com o modelo abaixo.
-
-**Onde entregar:** no seu fork deste repositório, em `entregas/<seu-nome>/git/modulo-02/`, por meio de um **Pull Request** para a `main`.
-
-- **Branch:** `feat/git-m02-<seu-nome>`
-- **Título do PR e dos commits:** `feat(git-m02): descrição curta`
-- **Nome da nota:** `docs/nota-m02.md`
-
-### Evidências e estrutura de arquivos
-
-!!! warning "O repositório do exercício fica fora do seu fork"
-    O desafio pede `git init` e vários commits. Faça tudo em uma pasta de treino **fora** do fork (ex.: `~/treino-git-m02/`). Se houver uma pasta `.git` dentro de `entregas/`, o PR quebra (vira um submódulo). Para entregar, copie para `entregaveis/` apenas as evidências em texto:
-
-    - `historico.txt`: saída de `git log --oneline` com os três commits
-    - `estado.txt`: saída de `git status` limpo
-
-```text
-entregas/<seu-nome>/git/modulo-02/
-├── docs/
-│   └── nota-m02.md
-├── entregaveis/
-│   └── (evidências listadas acima)
-└── README.md                  # Como reproduzir o exercício, passo a passo
-```
-
-Observações:
-
-- O `README.md` deve explicar **como executar** o que foi feito, em passos que outra pessoa consiga repetir.
-- Este módulo não tem código: não crie `src/` nem `pyproject.toml`.
-- Nomes de arquivos e pastas em minúsculas, sem acentos e sem espaços (use hífen).
-
-### Modelo da nota
-
-````markdown
-# Módulo 2: O Ciclo de Vida dos Arquivos e Commits: nota de [Seu Nome]
-
-## Contexto
-O que eu precisava resolver, em 2 ou 3 frases. (Ex: Precisava criar um histórico sequencial limpo com exatos três commits separados, registrando o `.gitignore`, o `README.md` e o `scraper.py` de forma individual).
-
-## O que eu fiz
-As decisões principais, na ordem em que aconteceram.
-Inclua trechos de código ou comandos importantes em blocos com a linguagem indicada (ex: `git add .gitignore` e `git commit -m "..."`).
-
-## O que deu errado e como resolvi
-Pelo menos um erro, dúvida ou beco sem saída que encontrei, e como saí dele. (Ex: executei `git add .` por força do hábito e coloquei todos os arquivos na staging area, precisando pesquisar como retirá-los antes de commitar).
-
-## Resposta à pergunta de pesquisa
-Minha resposta sobre como as mensagens de commit mal redigidas prejudicam a equipe em projetos longos, com minhas palavras.
-
-**Fontes:**
-- [Título da fonte](link)
-
-## Como reproduzir
-Passos para outra pessoa conseguir repetir a criação dos três arquivos, a seleção individual para a staging area e a criação dos três commits.
-
-## Dúvidas que ficaram
-O que ainda não está claro para mim sobre a staging area ou as mensagens de commit.
-````
-
-### Como a nota é avaliada
-
-Veja a rubrica (funciona, entendimento, pesquisa, documentação e autonomia) em "Como a nota é avaliada", no `README.md` do repositório.
+- [ ] O `git status` não mostra arquivos fora do controle do Git.
+- [ ] O `git log --oneline` mostra três commits, um por assunto, com verbos de ação.
